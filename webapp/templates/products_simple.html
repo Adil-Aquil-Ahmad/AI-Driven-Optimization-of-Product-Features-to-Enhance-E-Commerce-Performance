@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}All Products - YouMart{% endblock %}
+{% block content %}
+  <h2>All products</h2>
+  <div class="products">
+    {% for p in products %}
+      <div class="product">
+        <h4>{{ p.product_name }}</h4>
+        <div class="brand">{{ p.brand if p.brand else '' }}</div>
+        <div class="price">${{ p.price }}</div>
+  <button type="button" class="btn add-to-cart" data-pid="{{ p.product_code }}">Add to cart</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const buttons = document.querySelectorAll('.add-to-cart');
+  buttons.forEach(b => b.addEventListener('click', async function(ev){
+    const pid = this.dataset.pid;
+    try{
+      const resp = await fetch('/add_to_cart', {method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded', 'X-Requested-With':'XMLHttpRequest'}, body: new URLSearchParams({product_id: pid})});
+      if(resp.ok){
+        const data = await resp.json();
+        // show a quick in-page message
+        const msg = document.createElement('div');
+        msg.className = 'flash-msg';
+        msg.textContent = data.message || 'Added to cart';
+        document.body.appendChild(msg);
+        setTimeout(()=> msg.remove(), 1800);
+      }
+    }catch(e){ console.error(e); }
+  }));
+});
+</script>
+{% endblock %}

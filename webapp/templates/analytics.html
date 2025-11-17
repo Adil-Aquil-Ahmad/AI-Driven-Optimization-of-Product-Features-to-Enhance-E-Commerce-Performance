@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Model Analytics{% endblock %}
+
+{% block content %}
+<div style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    <h1 style="text-align: center; color: #2c3e50; margin-bottom: 10px;">
+        Recommendation Model Analytics
+    </h1>
+    <p style="text-align: center; color: #7f8c8d; margin-bottom: 40px;">
+        Visualizing the three-part recommendation engine: RL Model, Collaborative Filtering, and Decision Tree
+    </p>
+
+    {% if error %}
+    <div style="background: #fee; border: 2px solid #e74c3c; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <h3 style="color: #e74c3c; margin-top: 0;">Error Loading Analytics</h3>
+        <p><strong>Error:</strong> {{ error }}</p>
+        <p>Please ensure the models are trained. Run:</p>
+        <code style="background: #ecf0f1; padding: 10px; display: block; border-radius: 4px;">
+            python3 src/rl_recommender.py<br>
+            python3 src/collaborative_recommender.py
+        </code>
+    </div>
+    {% endif %}
+
+    <!-- Section 0: Current User Analytics -->
+    {% if user_id and graphs.current_user %}
+    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 40px;">
+        <h2 style="color: #9b59b6; margin-top: 0; border-bottom: 3px solid #9b59b6; padding-bottom: 10px;">
+            Current User Analytics ({{ user_id }})
+        </h2>
+        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
+            Your personalized analytics: brand preferences, interaction history, cluster membership, and top products.
+        </p>
+        
+        <div style="text-align: center;">
+            <img src="{{ graphs.current_user }}" alt="Current User Analytics" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Section 1: Reinforcement Learning Model -->
+    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 40px;">
+        <h2 style="color: #3498db; margin-top: 0; border-bottom: 3px solid #3498db; padding-bottom: 10px;">
+            Part 1: Reinforcement Learning Model
+        </h2>
+        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
+            The RL model learns user preferences through rewards: <strong>+5 for purchases</strong>, 
+            <strong>+3 for cart adds</strong>, <strong>+1 for views</strong>, and 
+            <strong>-2 for cart removals / -3 for "not interested"</strong> feedback.
+            It uses Q-learning to optimize the "For You" recommendations.
+        </p>
+        
+        {% if graphs.rl_model %}
+        <div style="text-align: center;">
+            <img src="{{ graphs.rl_model }}" alt="RL Model Visualization" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        </div>
+        {% else %}
+        <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 20px; border-radius: 8px; text-align: center;">
+            <p style="margin: 0; color: #856404;">
+                RL Model not trained yet. Run <code>python3 src/rl_recommender.py</code>
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Section 2: Collaborative Filtering Model -->
+    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 40px;">
+        <h2 style="color: #2ecc71; margin-top: 0; border-bottom: 3px solid #2ecc71; padding-bottom: 10px;">
+            Part 2: Collaborative Filtering (User Clustering)
+        </h2>
+        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
+            This model clusters users with similar purchase patterns. When a user adds product X to their cart,
+            the system recommends products that similar users in the same cluster have purchased.
+            It identifies user segments and leverages collective preferences.
+        </p>
+        
+        {% if graphs.collaborative_model %}
+        <div style="text-align: center;">
+            <img src="{{ graphs.collaborative_model }}" alt="Collaborative Filtering Visualization" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        </div>
+        {% else %}
+        <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 20px; border-radius: 8px; text-align: center;">
+            <p style="margin: 0; color: #856404;">
+                Collaborative model not trained yet. Run <code>python3 src/collaborative_recommender.py</code>
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Section 3: Decision Tree & Interaction Patterns -->
+    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 40px;">
+        <h2 style="color: #e74c3c; margin-top: 0; border-bottom: 3px solid #e74c3c; padding-bottom: 10px;">
+            Part 3: Decision Tree & Pattern Analysis
+        </h2>
+        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
+            The decision tree combines all signals (RL Q-values, cluster scores, product points, brand preferences)
+            to make final recommendations. It learns feature importance and optimizes the ranking algorithm.
+            When searching by category (e.g., "laptop"), it prioritizes the user's preferred brands first,
+            then ranks by product popularity points.
+        </p>
+        
+        {% if graphs.interaction_patterns %}
+        <div style="text-align: center;">
+            <img src="{{ graphs.interaction_patterns }}" alt="Decision Tree & Patterns Visualization" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        </div>
+        {% else %}
+        <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 20px; border-radius: 8px; text-align: center;">
+            <p style="margin: 0; color: #856404;">
+                No interaction data available yet.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Model Integration Explanation -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 30px; color: white; margin-bottom: 40px;">
+        <h2 style="margin-top: 0; border-bottom: 3px solid rgba(255,255,255,0.3); padding-bottom: 10px;">
+            How the Three Models Work Together
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                <h3 style="margin-top: 0; color: #ffd700;">Step 1: RL Scoring</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Each product receives a personalized Q-value based on the user's interaction history.
+                    Products with higher Q-values are preferred by this user.
+                </p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                <h3 style="margin-top: 0; color: #ffd700;">Step 2: Cluster Boost</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    Products popular within the user's cluster receive bonus scores.
+                    This leverages similar users' preferences.
+                </p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px);">
+                <h3 style="margin-top: 0; color: #ffd700;">Step 3: Decision Tree</h3>
+                <p style="font-size: 14px; line-height: 1.5;">
+                    The final ranker combines RL scores, cluster signals, product points, and brand preferences
+                    to generate optimized "For You" recommendations.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Instructions -->
+    <div style="background: #ecf0f1; border-radius: 12px; padding: 30px; margin-bottom: 40px;">
+        <h2 style="color: #2c3e50; margin-top: 0;">Train the Models</h2>
+        <p style="color: #555; margin-bottom: 15px;">
+            To update the models with the latest interaction data, run these commands:
+        </p>
+        
+        <div style="background: #2c3e50; color: #2ecc71; padding: 20px; border-radius: 8px; font-family: monospace; margin-bottom: 15px;">
+            <div style="margin-bottom: 10px;"># Train RL Model</div>
+            <div style="color: white;">$ python3 src/rl_recommender.py</div>
+            
+            <div style="margin-top: 20px; margin-bottom: 10px;"># Train Collaborative Filtering Model</div>
+            <div style="color: white;">$ python3 src/collaborative_recommender.py</div>
+        </div>
+        
+        <p style="color: #555; font-size: 14px; margin-bottom: 0;">
+            <strong>Tip:</strong> Train models periodically (e.g., daily) to keep recommendations fresh and accurate.
+        </p>
+    </div>
+
+    <!-- Back to Home -->
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/" style="display: inline-block; background: #3498db; color: white; padding: 15px 40px; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;">
+            Back to Home
+        </a>
+    </div>
+</div>
+
+<style>
+    code {
+        background: #2c3e50;
+        color: #2ecc71;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Browse Products{% endblock %}
+{% block content %}
+  <h2>Browse Products</h2>
+  <div class="products">
+    {% for p in products %}
+    <div class="product">
+      <div class="product-image">
+        <div class="placeholder-image">{{ p.category[:1] }}</div>
+      </div>
+      <h3><a href="/product/{{ p.product_code }}">{{ p.product_name }}</a></h3>
+      <div class="brand">{{ p.brand if p.brand else '' }}</div>
+      <div class="tags"><i class="fas fa-tag"></i> {{ p.category }}</div>
+      <div class="price">${{ p.price }}</div>
+      <form method="post" action="/action">
+        <input type="hidden" name="user_id" value="{{ active_user if active_user else '' }}" />
+        <input type="hidden" name="product_id" value="{{ p.product_code }}" />
+        <button name="event_type" value="view" class="btn-sm"><i class="fas fa-eye"></i> View</button>
+        <button name="event_type" value="cart" class="btn"><i class="fas fa-cart-plus"></i> Add to cart</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

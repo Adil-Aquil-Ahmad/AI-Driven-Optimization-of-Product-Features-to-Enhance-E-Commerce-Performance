@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}YouMart{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <h1><a href="/">YouMart</a></h1>
+        <small>Your personalized shopping</small>
+      </div>
+      <div class="search">
+        <form action="/browse" method="get">
+          <input type="search" name="q" placeholder="Search products, brands, categories..." />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <nav class="top-nav">
+        <a href="/"><i class="fas fa-home"></i> For You</a>
+        <a href="/browse"><i class="fas fa-th"></i> Browse</a>
+        <a href="/cart"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <a href="/analytics"><i class="fas fa-chart-bar"></i> Analytics</a>
+        {% if session.user_id %}
+          <span class="greet">Hi {{ session.display_name or session.user_id }}</span>
+          <a href="/logout" class="btn-ghost">Logout</a>
+        {% else %}
+          <a href="/login" class="btn">Login</a>
+          <a href="/register" class="btn-ghost">Sign up</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flashes">
+            {% for category, msg in messages %}
+              <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <small>Demo recommender — RF proximity + co-purchase</small>
+    </footer>
+    {% block scripts %}{% endblock %}
+    <script>
+    // Intercept forms that post to /action and submit via fetch so view/cart/purchase update live recommendations without full reload
+    console.log('form-intercept script loaded');
+    // visible debug badge so you can confirm JS loaded in the page
+    try{
+      const badge = document.createElement('div');
+      badge.id = 'debug-js-badge'; badge.textContent = 'JS: intercept active';
+      badge.style.position = 'fixed'; badge.style.right = '8px'; badge.style.bottom = '8px'; badge.style.background = '#0b6efd'; badge.style.color = '#fff'; badge.style.padding = '6px 8px'; badge.style.borderRadius = '6px'; badge.style.zIndex = 9999; badge.style.fontSize = '12px'; badge.style.opacity = 0.9;
+      document.body.appendChild(badge);
+    }catch(e){ /* ignore */ }
+    // attach lightweight click logging to buttons for debugging
+    document.addEventListener('click', function(ev){
+      try{
+        const t = ev.target;
+        if(t && t.tagName){
+          if(t.tagName.toLowerCase() === 'button' || t.closest && t.closest('button')){
+            console.debug('button clicked', t.tagName, t.className, t.name || t.dataset.pid || null);
+          }
+        }
+      }catch(e){ console.error('click debug error', e); }
+    }, true);
+
+    // Ensure the clicked submit button's value is copied into a hidden input on the form
+    // This works around browsers that don't include the submit button value in FormData when submitted.
+    document.addEventListener('click', function(ev){
+      try{
+        const b = ev.target.closest && ev.target.closest('button[name="event_type"]');
+        if(!b) return;
+        const form = b.closest && b.closest('form');
+        if(!form) return;
+        let hidden = form.querySelector('input[name="event_type"].js-hidden');
+        if(!hidden){
+          hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = 'event_type'; hidden.className = 'js-hidden';
+          form.appendChild(hidden);
+        }
+        hidden.value = b.value;
+      }catch(e){ console.error('copy submitter to hidden error', e); }
+    }, true);
+
+    // Global handler for add-to-cart buttons (works on index, product, and simple views)
+    document.addEventListener('click', async function(ev){
+      try{
+        const btn = ev.target.closest && ev.target.closest('.add-to-cart');
+        if(!btn) return;
+        ev.preventDefault();
+        const pid = btn.dataset && btn.dataset.pid;
+        if(!pid) return;
+        // call /add_to_cart via fetch
+        const resp = await fetch('/add_to_cart', {method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded', 'X-Requested-With':'XMLHttpRequest'}, body: new URLSearchParams({product_id: pid})});
+        if(resp.ok){
+          try{
+            const data = await resp.json();
+            if(data && data.message){
+              const msg = document.createElement('div'); msg.className='flash success'; msg.textContent = data.message; document.body.appendChild(msg); setTimeout(()=>msg.remove(), 1800);
+            }
+            // follow redirect if provided
+            if(data && data.redirect){ window.location.href = data.redirect; return; }
+          }catch(e){ /* ignore JSON parse */ }
+        }
+        // fallback: go to cart page
+        window.location.href = '/cart';
+      }catch(e){ console.error('add-to-cart handler error', e); }
+    });
+
+    // Attach submit handlers directly to forms with action '/action' so interception is reliable
+    try{
+      const forms = document.querySelectorAll('form[action="/action"]');
+      forms.forEach(f => {
+        f.addEventListener('submit', async function(ev){
+          console.debug('form[action=/action] submit caught (direct listener)', f);
+          // delegate to the generic handler below by dispatching a submit event that bubbles
+        }, false);
+      });
+    }catch(e){ console.error('form attach error', e); }
+
+    document.addEventListener('submit', async function(ev){
+      console.debug('submit event caught', ev);
+      try{
+        const form = ev.target;
+        if(!(form instanceof HTMLFormElement)) return;
+        const action = form.getAttribute('action') || form.action || '';
+        console.debug('form action', action);
+        if(action.endsWith('/action')){
+          const fd = new FormData(form);
+          const body = new URLSearchParams();
+          for(const [k,v] of fd.entries()) body.append(k, v);
+          // FormData may not include the submit button's value in some browsers.
+          // Prefer the explicit submitter when available (SubmitEvent.submitter).
+          let eventType = fd.get('event_type');
+          if(!eventType && ev && ev.submitter && ev.submitter.name){
+            try{ eventType = ev.submitter.value; }catch(e){}
+          }
+          const productId = fd.get('product_id') || (ev && ev.submitter && ev.submitter.dataset && ev.submitter.dataset.pid);
+          console.debug('intercepted /action submit', {eventType, productId});
+
+          // If this is a 'not_interested' action, record it via AJAX and hide the product card
+          if(eventType === 'not_interested' && productId){
+            ev.preventDefault();
+            try{
+              const resp = await fetch(action, {method: 'POST', headers: {'X-Requested-With':'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded'}, body: body});
+              // Hide the product card with animation
+              const productCard = form.closest('.product');
+              if(productCard){
+                productCard.style.transition = 'opacity 0.3s, transform 0.3s';
+                productCard.style.opacity = '0';
+                productCard.style.transform = 'scale(0.8)';
+                setTimeout(() => productCard.remove(), 300);
+              }
+              // Show success message
+              const msg = document.createElement('div');
+              msg.className = 'flash success';
+              msg.textContent = 'Got it! We\'ll show you fewer products like this.';
+              document.body.appendChild(msg);
+              setTimeout(() => msg.remove(), 2000);
+              return;
+            }catch(e){
+              console.error('not_interested fetch failed', e);
+            }
+          }
+
+          // If this is a 'view' action, record it via AJAX then navigate to the product page.
+          if(eventType === 'view' && productId){
+            // prevent the normal submit only for view (we'll redirect ourselves)
+            ev.preventDefault();
+            try{
+              const resp = await fetch(action, {method: 'POST', headers: {'X-Requested-With':'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded'}, body: body});
+              // ignore response contents; redirect to product page so user sees details
+              window.location.href = `/product/${productId}`;
+              return;
+            }catch(e){
+              // fallback to normal submit if AJAX fails
+              try{ form.submit(); }catch(_){ }
+              return;
+            }
+          }
+
+          // For cart/purchase keep AJAX behavior and show flash/update live recs
+          try{
+            const resp = await fetch(action, {method: 'POST', headers: {'X-Requested-With':'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded'}, body: body});
+            console.debug('fetch /action response status', resp.status);
+            let data = null;
+            try{
+              data = await resp.json();
+              console.debug('fetch /action response json', data);
+            }catch(e){
+              console.warn('Failed to parse /action JSON response', e);
+            }
+            // show flash-like message
+            if(data && data.message){
+              const el = document.createElement('div'); el.className='flash success'; el.textContent = data.message; document.body.appendChild(el); setTimeout(()=>el.remove(), 1800);
+            }
+            // update live recs if provided
+            if(data && data.live_recs){
+              const container = document.getElementById('live-recs');
+              if(container){
+                container.innerHTML = '';
+                for(const p of data.live_recs){
+                  const div = document.createElement('div'); div.className='product';
+                  div.innerHTML = `<h4><a href="/product/${p.product_code}">${p.product_name}</a></h4><div class="brand">${p.brand||''}</div><div class="price">$${p.price}</div>`;
+                  container.appendChild(div);
+                }
+              }
+            }
+            // If server suggested a redirect, follow it
+            if(data && data.redirect){
+              window.location.href = data.redirect;
+              return;
+            }
+            // Fallback navigation when server did not include redirect
+            if(eventType === 'cart'){
+              window.location.href = '/cart';
+              return;
+            }
+            if(eventType === 'purchase'){
+              if(window.CURRENT_USER){
+                window.location.href = `/user/${window.CURRENT_USER}`;
+              }else{
+                window.location.href = '/';
+              }
+              return;
+            }
+          }catch(e){
+            console.error('fetch /action failed, falling back to form submit', e);
+            try{ form.submit(); }catch(_){ }
+          }
+        }
+      }catch(e){ console.error('form intercept error', e); }
+    });
+    </script>
+  </body>
+</html>

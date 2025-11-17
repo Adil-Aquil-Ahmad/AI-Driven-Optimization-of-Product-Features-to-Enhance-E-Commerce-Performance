@@ -1,0 +1,138 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); color: #222; min-height: 100vh; }
+.site-header { display: flex; gap: 18px; align-items: center; padding: 14px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.site-header a { color: #fff; text-decoration: none; }
+.brand h1 { margin: 0; font-size: 24px; font-weight: 700; }
+.brand h1 a:hover { opacity: 0.9; }
+.brand small { display: block; font-size: 12px; color: rgba(255,255,255,0.9); }
+.search { flex: 1; }
+.search input[type="search"] { width: 70%; padding: 10px 14px; border-radius: 8px 0 0 8px; border: none; font-size: 14px; }
+.search button { padding: 10px 16px; border: none; border-radius: 0 8px 8px 0; background: #fff; color: #667eea; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+.search button:hover { background: #f0f0f0; }
+.top-nav { display:flex; gap:16px; align-items:center; }
+.top-nav a { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+.top-nav a:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+.top-nav a i { font-size: 14px; }
+.greet { margin-right: 8px; font-weight: 500; }
+.btn { background: #667eea; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; text-decoration: none; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.btn:hover { background: #5568d3; transform: translateY(-1px); box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+.btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+.btn-sm { background: #f0f0f0; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
+.btn-sm:hover { background: #e0e0e0; transform: translateY(-1px); }
+.btn-sm i { font-size: 12px; }
+.btn-primary { background: #ff6b00; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.btn-primary:hover { background: #e85d00; transform: translateY(-1px); box-shadow: 0 4px 8px rgba(255, 107, 0, 0.3); }
+.btn-dislike { background: #fff; border: 1px solid #e74c3c; color: #e74c3c; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.25s; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; }
+.btn-dislike:hover { background: #e74c3c; color: white; transform: scale(1.05); box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3); }
+.btn-dislike i { font-size: 14px; }
+.add-to-cart { display: inline-flex; align-items: center; gap: 5px; }
+.add-to-cart i { font-size: 12px; }
+
+main { padding: 24px 36px; max-width: 1400px; margin: 0 auto; }
+.hero { display:flex; justify-content:space-between; align-items:center; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.hero-left h2 { margin: 0 0 8px 0; font-size: 28px; color: #667eea; }
+.hero-left p { color: #555; font-size: 15px; }
+.muted { color: #666; }
+
+.products { display: flex; flex-wrap: wrap; gap: 20px; }
+.product { 
+  background: #fff; 
+  border: none; 
+  padding: 0; 
+  width: 280px; 
+  height: 280px;
+  border-radius: 12px; 
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1); 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+.product:hover { 
+  transform: scale(1.1) translateY(-5px); 
+  box-shadow: 0 12px 28px rgba(102, 126, 234, 0.25); 
+  z-index: 10;
+}
+.product-image {
+  width: 100%;
+  height: 140px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.placeholder-image {
+  font-size: 56px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+}
+.product > * { padding: 0 14px; }
+.product > .product-image { padding: 0; }
+.product h4, .product h3 { margin: 8px 14px 4px 14px; font-size: 14px; line-height: 1.2; }
+.product h4 a, .product h3 a { color: #222; text-decoration: none; }
+.product h4 a:hover, .product h3 a:hover { color: #667eea; }
+.product .brand { font-size: 11px; color: #667eea; margin-bottom: 4px; font-weight: 600; }
+.product .tags { font-size: 10px; color: #777; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+.product .tags i { color: #999; font-size: 10px; }
+.product .price { font-weight: bold; font-size: 16px; margin-top: 4px; color: #ff6b00; margin-bottom: 8px; }
+.product form { padding: 0 10px 10px 10px; display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.product button { flex: 1; min-width: fit-content; font-size: 11px; padding: 5px 6px; }
+.product button i { font-size: 10px; }
+.inline-actions { display:flex; gap:8px; margin-top:10px; }
+
+/* Ensure buttons inside product cards are clickable and show pointer cursor.
+	If an overlay or other element is accidentally above the card, raising
+	the z-index on the buttons and enabling pointer-events helps make them
+	responsive again. */
+.product .btn, .product .btn-sm, .product .btn-primary, .add-to-cart { cursor: pointer; position: relative; z-index: 2; pointer-events: auto; }
+.products { position: relative; z-index: 0; }
+
+.product-detail { display:flex; gap:24px; align-items:flex-start; }
+.product-main { flex:1; background:#fff; padding:20px; border-radius:12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.product-main .product-image {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+.product-main .placeholder-image {
+  font-size: 96px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+}
+.product-main h2 { color: #667eea; margin-top: 0; }
+.product-main .brand { font-size: 14px; color: #667eea; margin: 10px 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.product-main .tags { font-size: 14px; color: #777; margin: 10px 0; display: flex; align-items: center; gap: 6px; }
+.product-main .price { font-size: 28px; font-weight: bold; color: #ff6b00; margin: 15px 0; }
+.recommendations { width:320px; }
+
+.auth-card { max-width:420px; margin: 32px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.auth-form label { display:block; margin-bottom:10px; font-size:14px; font-weight: 500; color: #333; }
+.auth-form input { width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px; font-size: 14px; transition: border 0.2s; }
+.auth-form input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+
+.cart-list { background:#fff; padding:18px; border-radius:12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.cart-item { display:flex; justify-content:space-between; padding:12px 8px; border-bottom:1px solid #f0f0f0; }
+.cart-left .brand { font-size:13px; color:#667eea; font-weight: 600; }
+
+footer { padding: 16px 24px; font-size: 12px; color: #666; text-align: center; background: rgba(255,255,255,0.5); }
+
+.flash { padding: 12px 18px; margin: 12px 0; border-radius: 8px; font-size: 14px; animation: slideIn 0.3s ease; }
+.flash.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.flash.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

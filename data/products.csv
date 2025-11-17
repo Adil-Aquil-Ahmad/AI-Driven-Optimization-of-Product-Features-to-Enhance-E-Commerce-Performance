@@ -1,0 +1,201 @@
+product_name,category,product_code,brand,price
+Samsung Galaxy S24 Ultra,Phone,P1001,Samsung,1199.99
+Samsung 65W Charging Brick,Accessory,A1002,Samsung,29.99
+Samsung Galaxy Book 4 Pro,Laptop,L1003,Samsung,1399.99
+Samsung Odyssey G9 Monitor,Monitor,M1004,Samsung,1299.99
+Samsung 990 Pro SSD 2TB,PC Component,C1005,Samsung,189.99
+Apple iPhone 15 Pro Max,Phone,P1006,Apple,1199.99
+Apple MacBook Pro 16" M3,Laptop,L1007,Apple,2499.99
+Apple Studio Display,Monitor,M1008,Apple,1599.99
+Apple Magic Keyboard,Accessory,A1009,Apple,99.99
+Apple AirPods Pro 2,Audio,S1010,Apple,249.99
+Google Pixel 8 Pro,Phone,P1011,Google,999.99
+Google Pixel Watch 2,Accessory,A1012,Google,349.99a
+Google Nest Hub Max,Smart Home,H1013,Google,229.99
+Google Nest Thermostat,Smart Home,H1014,Google,129.99
+Google Pixel Buds Pro,Audio,S1015,Google,199.99
+Lenovo Yoga 9i,Laptop,L1016,Lenovo,1299.99
+Lenovo Legion Pro 7i,Laptop,L1017,Lenovo,1899.99
+Lenovo ThinkPad X1 Carbon,Laptop,L1018,Lenovo,1499.99
+Lenovo Go Wireless Mouse,Accessory,A1019,Lenovo,49.99
+Lenovo ThinkVision P27,Monitor,M1020,Lenovo,449.99
+HP Spectre x360 14,Laptop,L1021,HP,1399.99
+HP Omen 45L Desktop,Gaming,G1022,HP,2299.99
+HP M27h FHD Monitor,Monitor,M1023,HP,199.99
+HP 930 Creator Mouse,Accessory,A1024,HP,79.99
+HP Reverb G2 VR Headset,Gaming,G1025,HP,599.99
+Dell XPS 15,Laptop,L1026,Dell,1599.99
+Dell XPS 13 Plus,Laptop,L1027,Dell,1299.99
+Dell UltraSharp U2723QE,Monitor,M1028,Dell,649.99
+Dell Alienware m16,Laptop,L1029,Dell,2199.99
+Dell Alienware AW3423DWF,Monitor,M1030,Dell,1099.99
+Asus ROG Zephyrus G14,Laptop,L1031,Asus,1599.99
+Asus ROG Ally,Gaming,G1032,Asus,699.99
+Asus ROG Strix RTX 4080,PC Component,C1033,Asus,1199.99
+Asus ProArt Display PA279CV,Monitor,M1034,Asus,349.99
+Asus ROG Falchion Keyboard,Accessory,A1035,Asus,159.99
+Acer Swift Go 14,Laptop,L1036,Acer,849.99
+Acer Predator Helios 16,Laptop,L1037,Acer,1899.99
+Acer Nitro 27" QHD,Monitor,M1038,Acer,299.99
+Acer Predator BiFrost Arc A770,PC Component,C1039,Acer,329.99
+Acer Aspire TC-1760,Desktop,D1040,Acer,799.99
+MSI Titan 18 HX,Laptop,L1041,MSI,3999.99
+MSI MPG Z790 Edge WiFi,PC Component,C1042,MSI,299.99
+MSI Optix MAG274QRF-QD,Monitor,M1043,MSI,399.99
+MSI Vigor GK71 Keyboard,Accessory,A1044,MSI,129.99
+MSI GeForce RTX 4070 Ti,PC Component,C1045,MSI,799.99
+Logitech MX Master 3S,Accessory,A1046,Logitech,99.99
+Logitech MX Keys S,Accessory,A1047,Logitech,109.99
+Logitech G Pro X Superlight 2,Accessory,A1048,Logitech,159.99
+Logitech Brio 4K Webcam,Accessory,A1049,Logitech,199.99
+Logitech G923 Racing Wheel,Gaming,G1050,Logitech,399.99
+Razer Blade 16,Laptop,L1051,Razer,2699.99
+Razer BlackWidow V4 Pro,Accessory,A1052,Razer,229.99
+Razer Viper V3 Pro,Accessory,A1053,Razer,159.99
+Razer Kiyo Pro Ultra,Accessory,A1054,Razer,299.99
+Razer DeathAdder V3 Pro,Accessory,A1055,Razer,149.99
+Sony WH-1000XM5,Audio,S1056,Sony,399.99
+Sony PlayStation 5,Gaming,G1057,Sony,499.99
+Sony DualSense Edge,Gaming,G1058,Sony,199.99
+Sony INZONE H9 Headset,Audio,S1059,Sony,299.99
+Sony A80L OLED TV,Monitor,M1060,Sony,2799.99
+Microsoft Surface Laptop 5,Laptop,L1061,Microsoft,1299.99
+Microsoft Surface Pro 9,Laptop,L1062,Microsoft,999.99
+Microsoft Xbox Series X,Gaming,G1063,Microsoft,499.99
+Microsoft Xbox Elite Controller 2,Gaming,G1064,Microsoft,179.99
+Microsoft Surface Arc Mouse,Accessory,A1065,Microsoft,79.99
+Corsair Vengeance DDR5 32GB,PC Component,C1066,Corsair,149.99
+Corsair K100 RGB Keyboard,Accessory,A1067,Corsair,229.99
+Corsair HS80 RGB Headset,Audio,S1068,Corsair,129.99
+Corsair RM1000e PSU,PC Component,C1069,Corsair,179.99
+Corsair 4000D Airflow Case,PC Component,C1070,Corsair,104.99
+Kingston Fury Renegade 2TB SSD,PC Component,C1071,Kingston,189.99
+Kingston Fury Beast DDR4 16GB,PC Component,C1072,Kingston,59.99
+Kingston DataTraveler Max 1TB,Accessory,A1073,Kingston,139.99
+Kingston Canvas Go Plus 256GB,Accessory,A1074,Kingston,34.99
+Kingston KC3000 1TB SSD,PC Component,C1075,Kingston,89.99
+Seagate BarraCuda 4TB HDD,PC Component,C1076,Seagate,89.99
+Seagate FireCuda 530 2TB SSD,PC Component,C1077,Seagate,199.99
+Seagate Expansion 8TB Desktop,Accessory,A1078,Seagate,149.99
+Seagate IronWolf 12TB NAS,PC Component,C1079,Seagate,299.99
+Seagate Backup Plus 2TB Portable,Accessory,A1080,Seagate,79.99
+WD Black SN850X 2TB SSD,PC Component,C1081,WD,189.99
+WD Blue 1TB SSD,PC Component,C1082,WD,79.99
+WD My Passport 5TB,Accessory,A1083,WD,129.99
+WD Red Pro 18TB NAS,PC Component,C1084,WD,399.99
+WD Elements 14TB Desktop,Accessory,A1085,WD,249.99
+AMD Ryzen 9 7950X3D,PC Component,C1086,AMD,699.99
+AMD Ryzen 7 7800X3D,PC Component,C1087,AMD,449.99
+AMD Radeon RX 7900 XTX,PC Component,C1088,AMD,999.99
+AMD Threadripper Pro 7995WX,PC Component,C1089,AMD,8999.99
+AMD Ryzen 5 7600,PC Component,C1090,AMD,229.99
+Intel Core i9-14900K,PC Component,C1091,Intel,589.99
+Intel Core i7-14700K,PC Component,C1092,Intel,419.99
+Intel Core i5-14600K,PC Component,C1093,Intel,319.99
+Intel Arc A770 16GB,PC Component,C1094,Intel,349.99
+Intel NUC 13 Pro,Desktop,D1095,Intel,799.99
+NVIDIA GeForce RTX 4090,PC Component,C1096,NVIDIA,1599.99
+NVIDIA GeForce RTX 4080 Super,PC Component,C1097,NVIDIA,999.99
+NVIDIA GeForce RTX 4070 Ti Super,PC Component,C1098,NVIDIA,799.99
+NVIDIA GeForce RTX 4060 Ti,PC Component,C1099,NVIDIA,399.99
+NVIDIA Shield TV Pro,Gaming,G1100,NVIDIA,199.99
+Anker 737 Power Bank 24K,Accessory,A1101,Anker,149.99
+Anker Nano II 65W Charger,Accessory,A1102,Anker,55.99
+Anker USB-C Hub 7-in-1,Accessory,A1103,Anker,49.99
+Anker Soundcore Liberty 4,Audio,S1104,Anker,129.99
+AnkerWork B600 Video Bar,Accessory,A1105,Anker,299.99
+Bose QuietComfort Ultra,Audio,S1106,Bose,429.99
+Bose Smart Soundbar 900,Audio,S1107,Bose,899.99
+Bose SoundLink Revolve+,Audio,S1108,Bose,329.99
+Bose Frames Tenor,Audio,S1109,Bose,249.99
+Bose Companion 2 Series III,Audio,S1110,Bose,99.99
+JBL Charge 5,Audio,S1111,JBL,179.99
+JBL Flip 6,Audio,S1112,JBL,129.99
+JBL Quantum 910 Headset,Audio,S1113,JBL,299.99
+JBL Bar 1000 Soundbar,Audio,S1114,JBL,1299.99
+JBL PartyBox 310,Audio,S1115,JBL,549.99
+Philips Hue Starter Kit E26,Smart Home,H1116,Philips,99.99
+Philips Hue Play Bar,Smart Home,H1117,Philips,129.99
+Philips Hue Smart Plug,Smart Home,H1118,Philips,24.99
+Philips 32" 4K Monitor,Monitor,M1119,Philips,349.99
+Philips Evnia 34M2C8600,Monitor,M1120,Philips,899.99
+Amazon Echo Dot (5th Gen),Smart Home,H1121,Amazon,49.99
+Amazon Echo Show 8,Smart Home,H1122,Amazon,129.99
+Amazon Kindle Scribe,Accessory,A1123,Amazon,339.99
+Amazon Fire TV Stick 4K Max,Accessory,A1124,Amazon,59.99
+Amazon Eero Pro 6E Mesh,Smart Home,H1125,Amazon,299.99
+Ring Stick Up Cam,Smart Home,H1126,Amazon,99.99
+Blink Outdoor 4,Smart Home,H1127,Amazon,99.99
+Wyze Cam v3,Smart Home,H1128,Wyze,35.99
+Wyze Smart Plug,Smart Home,H1129,Wyze,14.99
+Wyze Robot Vacuum,Smart Home,H1130,Wyze,249.99
+TP-Link Deco XE75 Mesh,Smart Home,H1131,TP-Link,299.99
+TP-Link Archer AXE300,Smart Home,H1132,TP-Link,599.99
+TP-Link Kasa Smart Plug,Smart Home,H1133,TP-Link,24.99
+TP-Link Tapo C210 Cam,Smart Home,H1134,TP-Link,29.99
+TP-Link Omada EAP670,Accessory,A1135,TP-Link,149.99
+Shure SM7B Microphone,Audio,S1136,Shure,399.99
+Shure MV7 Microphone,Audio,S1137,Shure,249.99
+Shure AONIC 50 Gen 2,Audio,S1138,Shure,349.99
+Elgato Stream Deck +,Accessory,A1139,Elgato,199.99
+Elgato Wave:3 Mic,Audio,S1140,Elgato,159.99
+Elgato Key Light Air,Accessory,A1141,Elgato,129.99
+Elgato Facecam,Accessory,A1142,Elgato,169.99
+Elgato 4K X Capture Card,Accessory,A1143,Elgato,299.99
+SteelSeries Apex Pro TKL,Accessory,A1144,SteelSeries,189.99
+SteelSeries Arctis Nova Pro,Audio,S1145,SteelSeries,349.99
+SteelSeries Aerox 5 Mouse,Accessory,A1146,SteelSeries,79.99
+SteelSeries QcK Heavy XXL,Accessory,A1147,SteelSeries,59.99
+SteelSeries Stratus+ Controller,Gaming,G1148,SteelSeries,59.99
+Herman Miller Aeron Chair,Accessory,A1149,Herman Miller,1395.00
+Herman Miller Embody Chair,Accessory,A1150,Herman Miller,1795.00
+Secretlab Titan Evo,Accessory,A1151,Secretlab,549.00
+Dyson V15 Detect,Smart Home,H1152,Dyson,749.99
+Dyson Purifier Hot+Cool,Smart Home,H1153,Dyson,649.99
+GoPro HERO12 Black,Accessory,A1154,GoPro,399.99
+DJI Mini 4 Pro,Accessory,A1155,DJI,759.99
+DJI Osmo Pocket 3,Accessory,A1156,DJI,519.99
+DJI Avata 2,Accessory,A1157,DJI,989.99
+DJI RS 4 Pro Gimbal,Accessory,A1158,DJI,869.99
+Canon EOS R5,Camera,K1159,Canon,3899.99
+Canon RF 24-70mm F2.8,Camera,K1160,Canon,2299.99
+Sony A7 IV,Camera,K1161,Sony,2499.99
+Sony G Master 50mm F1.2,Camera,K1162,Sony,2098.99
+Nikon Z8,Camera,K1163,Nikon,3996.99
+Nikon Z 14-24mm F2.8,Camera,K1164,Nikon,2296.99
+Fujifilm X-T5,Camera,K1165,Fujifilm,1699.99
+Fujifilm XF 33mm F1.4,Camera,K1166,Fujifilm,799.99
+Panasonic Lumix S5 II,Camera,K1167,Panasonic,1997.99
+Panasonic Lumix 24-105mm F4,Camera,K1168,Panasonic,1297.99
+Leica Q3,Camera,K1169,Leica,5995.00
+Leica Summilux-M 50mm f/1.4,Camera,K1170,Leica,4250.00
+OnePlus 12,Phone,P1171,OnePlus,799.99
+OnePlus Open,Phone,P1172,OnePlus,1699.99
+OnePlus Watch 2,Accessory,A1173,OnePlus,299.99
+OnePlus Buds 3,Audio,S1174,OnePlus,99.99
+OnePlus 100W Charger,Accessory,A1175,OnePlus,49.99
+Xiaomi 14 Ultra,Phone,P1176,Xiaomi,1299.99
+Xiaomi Smart Band 8,Accessory,A1177,Xiaomi,49.99
+Xiaomi Electric Scooter 4,Accessory,A1178,Xiaomi,599.99
+Xiaomi 34" Curved Monitor,Monitor,M1179,Xiaomi,399.99
+Xiaomi Smart Air Purifier 4,Smart Home,H1180,Xiaomi,199.99
+Oppo Find X7 Ultra,Phone,P1181,Oppo,1199.99
+Oppo Pad 2,Accessory,A1182,Oppo,379.99
+Oppo Enco X2,Audio,S1183,Oppo,179.99
+Vivo X100 Pro,Phone,P1184,Vivo,999.99
+Vivo TWS 3 Pro,Audio,S1185,Vivo,149.99
+Nothing Phone (2a),Phone,P1186,Nothing,349.99
+Nothing Ear (a),Audio,S1187,Nothing,99.99
+CMF Watch Pro,Accessory,A1188,Nothing,69.99
+CMF Power 65W GaN,Accessory,A1189,Nothing,49.99
+Sennheiser HD 660S2,Audio,S1190,Sennheiser,549.99
+Sennheiser Momentum 4,Audio,S1191,Sennheiser,379.99
+Sennheiser AMBEO Soundbar,Audio,S1192,Sennheiser,2499.99
+Beyerdynamic DT 990 Pro,Audio,S1193,Beyerdynamic,169.99
+Audio-Technica AT2020,Audio,S1194,Audio-Technica,99.99
+Focusrite Scarlett 2i2,Audio,S1195,Focusrite,179.99
+Valve Steam Deck OLED,Gaming,G1196,Valve,549.99
+Meta Quest 3,Gaming,G1197,Meta,499.99
+PlayStation Portal,Gaming,G1198,Sony,199.99
+Nintendo Switch OLED,Gaming,G1199,Nintendo,349.99
+Analogue Pocket,Gaming,G1200,Analogue,249.99

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+  <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+  {% if cart_items %}
+    <div class="cart-list">
+      {% for item in cart_items %}
+      <div class="cart-item">
+        <div class="cart-left">
+          <strong>{{ item.product_name }}</strong>
+          <div class="brand"><i class="fas fa-building"></i> {{ item.brand if item.brand else 'Generic' }}</div>
+          <div class="price">${{ item.price }}</div>
+        </div>
+        <div class="cart-actions">
+          <form method="post" action="/remove_from_cart">
+            <input type="hidden" name="product_id" value="{{ item.product_code }}" />
+            <button type="submit" class="btn-sm"><i class="fas fa-trash"></i> Remove</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <form method="post" action="/checkout">
+      <button type="submit" class="btn-primary"><i class="fas fa-credit-card"></i> Checkout & Pay</button>
+    </form>
+  {% else %}
+    <p>Your cart is empty. <a href="/browse">Browse products</a></p>
+  {% endif %}
+{% endblock %}

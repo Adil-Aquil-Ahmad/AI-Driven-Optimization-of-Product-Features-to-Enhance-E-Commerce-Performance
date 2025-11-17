@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.product_name }}{% endblock %}
+{% block content %}
+  <div class="product-detail">
+    <div class="product-main">
+      <div class="product-image">
+        <div class="placeholder-image">{{ product.category[:1] }}</div>
+      </div>
+      <h2>{{ product.product_name }}</h2>
+      <div class="brand"><i class="fas fa-building"></i> {{ product.brand if product.brand else 'Generic' }}</div>
+      <p class="tags"><i class="fas fa-tag"></i> {{ product.category }}</p>
+      <p class="price">${{ product.price }}</p>
+      <form method="post" action="/action" class="inline-actions">
+        <input type="hidden" name="user_id" value="{{ active_user if active_user else '' }}" />
+        <input type="hidden" name="product_id" value="{{ product.product_code }}" />
+  <button type="submit" name="event_type" value="view" class="btn-sm"><i class="fas fa-eye"></i> View</button>
+  <button type="button" data-pid="{{ product.product_code }}" class="btn add-to-cart"><i class="fas fa-cart-plus"></i> Add to cart</button>
+  <button type="submit" name="event_type" value="purchase" class="btn-primary"><i class="fas fa-credit-card"></i> Buy now</button>
+      </form>
+    </div>
+    <aside class="recommendations">
+      <h3>Recommendations</h3>
+      <div>
+        <strong>Cluster-based</strong>
+        <ol>
+          {% for p in cluster_recs %}
+            <li><a href="/product/{{ p }}">{{ p }}</a></li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div>
+        <strong>Co-purchase</strong>
+        <ol>
+          {% for p in co_recs %}
+            <li><a href="/product/{{ p }}">{{ p }}</a></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </aside>
+  </div>
+{% endblock %}

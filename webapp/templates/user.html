@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Your recommendations{% endblock %}
+{% block content %}
+  <h2>User {{ user_id }}</h2>
+  {% if cluster is not none %}
+    <p class="muted">Cluster: {{ cluster }}</p>
+    <h3>Top recommendations for you (model)</h3>
+    <div class="products">
+      {% for prod in recommendations %}
+        <div class="product">
+          <h4><a href="/product/{{ prod.product_code }}">{{ prod.product_name }}</a></h4>
+          <div class="brand">{{ prod.brand if prod.brand else '' }}</div>
+          <div class="price">${{ prod.price }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <h3>Updated recommendations (based on your latest activity)</h3>
+    <div id="live-recs" class="products">
+      {% for prod in live_recs %}
+        <div class="product">
+          <h4><a href="/product/{{ prod.product_code }}">{{ prod.product_name }}</a></h4>
+          <div class="brand">{{ prod.brand if prod.brand else '' }}</div>
+          <div class="price">${{ prod.price }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+{% block scripts %}
+<script>
+// Poll /api/live_recs and update the live recommendations widget when changed
+(() => {
+  const userId = '{{ user_id }}';
+  const container = document.getElementById('live-recs');
+  let lastIds = [];
+  async function fetchAndRender(){
+    try{
+      const res = await fetch('/api/live_recs?user_id=' + encodeURIComponent(userId));
+      if(!res.ok) return;
+      const data = await res.json();
+      const live = data.live_recs || [];
+      const ids = live.map(p => String(p.product_code));
+      // if changed, re-render
+      if(JSON.stringify(ids) !== JSON.stringify(lastIds)){
+        lastIds = ids;
+        container.innerHTML = '';
+        for(const p of live){
+          const div = document.createElement('div');
+          div.className = 'product';
+          div.innerHTML = `<h4><a href="/product/${p.product_code}">${p.product_name}</a></h4><div class="brand">${p.brand||''}</div><div class="price">$${p.price}</div>`;
+          container.appendChild(div);
+        }
+      }
+    }catch(e){ console.error('live recs error', e); }
+  }
+  // initial fetch and then poll
+  fetchAndRender();
+  setInterval(fetchAndRender, 3000);
+})();
+</script>
+{% endblock %}
+
+    <h3>Co-purchase recommendations (based on your purchases)</h3>
+    {% if co_recs %}
+      <div class="products">
+        {% for prod in co_recs %}
+          <div class="product">
+            <h4><a href="/product/{{ prod.product_code }}">{{ prod.product_name }}</a></h4>
+            <div class="brand">{{ prod.brand if prod.brand else '' }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No co-purchase recommendations available yet. Try purchasing a product.</p>
+    {% endif %}
+  {% else %}
+    <p>No data for this user in the trained model.</p>
+  {% endif %}
+  <p><a href="/">Back</a></p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Create account - YouMart{% endblock %}
+{% block content %}
+  <div class="auth-card">
+    <h2>Create your account</h2>
+    <p class="muted">Join YouMart — get personalized picks and save favorites.</p>
+    <form method="post" action="/register" class="auth-form">
+      <label>Email
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="Choose a password">
+      </label>
+      <label>Display name
+        <input type="text" name="display_name" placeholder="John Doe">
+      </label>
+      <button type="submit" class="btn">Create account</button>
+    </form>
+    <p>Already registered? <a href="/login">Sign in</a></p>
+  </div>
+{% endblock %}

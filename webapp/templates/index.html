@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}For You - YouMart{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-left">
+      <h2>Welcome to YouMart</h2>
+      <p>Personalized picks tailored to your tastes — powered by our recommendation engine.</p>
+    </div>
+    <div class="hero-right">
+      {% if active_user %}
+        <p class="muted">Signed in as <strong>{{ session.display_name or active_user }}</strong></p>
+      {% else %}
+        <p class="muted">Please <a href="/login">log in</a> to see personalized recommendations.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="for-you">
+    <h3>For you</h3>
+    {% if recommendations %}
+      <div class="products">
+        {% for prod in recommendations %}
+          <div class="product">
+            <div class="product-image">
+              <div class="placeholder-image">{{ prod.category[:1] }}</div>
+            </div>
+            <h4><a href="/product/{{ prod.product_code }}">{{ prod.product_name }}</a></h4>
+            <div class="brand">{{ prod.brand if prod.brand else '' }}</div>
+            <div class="tags"><i class="fas fa-tag"></i> {{ prod.category }}</div>
+            <div class="price">${{ prod.price }}</div>
+            <form method="post" action="/action">
+              <input type="hidden" name="user_id" value="{{ active_user if active_user else '' }}" />
+              <input type="hidden" name="product_id" value="{{ prod.product_code }}" />
+              <button type="submit" name="event_type" value="view" class="btn-sm"><i class="fas fa-eye"></i> View</button>
+              <button type="button" data-pid="{{ prod.product_code }}" class="btn add-to-cart"><i class="fas fa-cart-plus"></i> Add to cart</button>
+              <button type="submit" name="event_type" value="not_interested" class="btn-dislike" title="Not interested"><i class="fas fa-thumbs-down"></i></button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No personalized recommendations yet. Browse popular products below.</p>
+    {% endif %}
+  </section>
+
+  <section class="catalog">
+    <h3>Popular products</h3>
+    <div class="products">
+      {% for p in products[:40] %}
+      <div class="product">
+        <div class="product-image">
+          <div class="placeholder-image">{{ p.category[:1] }}</div>
+        </div>
+        <h4><a href="/product/{{ p.product_code }}">{{ p.product_name }}</a></h4>
+        <div class="brand">{{ p.brand if p.brand else '' }}</div>
+        <div class="tags"><i class="fas fa-tag"></i> {{ p.category }}</div>
+        <div class="price">${{ p.price }}</div>
+        <form method="post" action="/action">
+          <input type="hidden" name="user_id" value="{{ active_user if active_user else '' }}" />
+          <input type="hidden" name="product_id" value="{{ p.product_code }}" />
+          <button type="submit" name="event_type" value="view" class="btn-sm"><i class="fas fa-eye"></i> View</button>
+          <button type="button" data-pid="{{ p.product_code }}" class="btn add-to-cart"><i class="fas fa-cart-plus"></i> Add to cart</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
